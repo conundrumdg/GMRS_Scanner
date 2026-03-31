@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GMRS Scanner &ndash; Available Reports</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f0f2f5;
+      color: #333;
+      padding: 32px 24px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,.12);
+      padding: 28px 32px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .header-bar {
+      background: #2c3e50;
+      border-radius: 6px 6px 0 0;
+      padding: 18px 32px;
+      max-width: 560px;
+      margin: 0 auto 0;
+    }
+    .header-bar h1 { color: #fff; font-size: 1.4rem; }
+    .header-bar p  { color: #bdc3ca; font-size: 0.85rem; margin-top: 4px; }
+    .card { border-radius: 0 0 6px 6px; }
+    .count { color: #555; font-size: 0.9rem; margin: 16px 0 12px; }
+    ul { list-style: none; }
+    ul li { margin-bottom: 8px; }
+    ul li a {
+      display: block;
+      padding: 10px 16px;
+      background: #eaf0fb;
+      border: 1px solid #c5d3ec;
+      border-radius: 4px;
+      color: #1a4a8a;
+      text-decoration: none;
+      font-family: monospace;
+      font-size: 1rem;
+      transition: background .15s;
+    }
+    ul li a:hover { background: #d0dff7; }
+    .empty {
+      color: #999;
+      font-style: italic;
+      margin-top: 20px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: #aaa;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header-bar">
+    <h1>GMRS 462 MHz Utilization Reports</h1>
+    <p>Raspberry Pi 4 &bull; RTL-SDR Blog V3 &bull; 24-hour daily scans</p>
+  </div>
+  <div class="card">
+    {% if dates %}
+      <p class="count">
+        {{ dates | length }} report{{ 's' if dates | length != 1 else '' }} available.
+        Click a date to view:
+      </p>
+      <ul>
+        {% for date in dates %}
+          <li>
+            <a href="/report/{{ date }}">&#128197; {{ date }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">
+        No reports are available yet.<br>
+        The daily scanner runs at midnight via cron and will generate the
+        first report after its first complete 24-hour run.
+      </p>
+    {% endif %}
+  </div>
+  <p class="footer">GMRS Scanner &mdash; auto-updated nightly</p>
+</body>
+</html>

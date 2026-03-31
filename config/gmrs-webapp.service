@@ -1,0 +1,27 @@
+# systemd service unit for the GMRS Scanner web application.
+# Installed to /etc/systemd/system/gmrs-webapp.service by install_raspberry_pi2.sh
+#
+# The install script replaces /home/pi and User=pi / Group=pi with the
+# actual deploying user before writing to /etc/systemd/system/.
+
+[Unit]
+Description=GMRS Scanner Web Application (Gunicorn)
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/GMRS_Scanner
+Environment="PATH=/home/pi/GMRS_Scanner/.venv/bin"
+ExecStart=/home/pi/GMRS_Scanner/.venv/bin/gunicorn \
+    --workers 2 \
+    --bind 127.0.0.1:5000 \
+    --access-logfile /home/pi/GMRS_Scanner/logs/webapp-access.log \
+    --error-logfile /home/pi/GMRS_Scanner/logs/webapp-error.log \
+    webapp.app:app
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
