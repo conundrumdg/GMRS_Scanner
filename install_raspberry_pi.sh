@@ -25,7 +25,7 @@ rtl_test -t || true
 # Create and populate virtual environment in project root.
 python3 -m venv .venv
 source .venv/bin/activate
-pip install --upgrade pip
+pip install --upgrade pip setuptools wheel
 pip install -r requirements.txt
 
 # Change the boot mode to CLI (no GUI) and remove GUI components to make more disk space available.
