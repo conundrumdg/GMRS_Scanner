@@ -21,7 +21,20 @@ from pathlib import Path
 from typing import Dict, List
 
 import numpy as np
-from rtlsdr import RtlSdr
+try:
+    from rtlsdr import RtlSdr
+except AttributeError as exc:
+    if "rtlsdr_set_dithering" in str(exc):
+        print(
+            "ERROR: pyrtlsdr expects a newer librtlsdr symbol (rtlsdr_set_dithering) "
+            "than the system library provides.\n"
+            "Fix by reinstalling compatible Python deps in your venv:\n"
+            "  source .venv/bin/activate\n"
+            "  pip install --upgrade 'pyrtlsdr>=0.3.0,<0.4.0'",
+            file=sys.stderr,
+        )
+        raise SystemExit(1) from exc
+    raise
 
 sys.path.insert(0, str(Path(__file__).parent))
 from gmrs_channels import GmrsChannel, load_channels
